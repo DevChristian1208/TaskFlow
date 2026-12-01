@@ -8,7 +8,6 @@ import {
   deleteUser,
   EmailAuthProvider,
   reauthenticateWithCredential,
-  UserCredential
 } from "firebase/auth";
 import { ref as dbRef, remove } from "firebase/database";
 import { ref as storageRef, deleteObject } from "firebase/storage";
@@ -49,13 +48,6 @@ export async function reauthenticate(password: string) {
   await reauthenticateWithCredential(user, credential);
 }
 
-export function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T | void> {
-  return Promise.race([
-    promise.catch(() => {}),
-    new Promise<void>((resolve) => setTimeout(resolve, ms)),
-  ]);
-}
-
 export async function deleteAccount() {
   const user = auth.currentUser;
   if (!user) return;
@@ -68,10 +60,10 @@ export async function deleteAccount() {
   await Promise.all(paths.map((p) => remove(dbRef(db, `${p}/${uid}`))));
 
   if (!user.isAnonymous) {
-    await withTimeout(
-      deleteObject(storageRef(storage, `avatars/${uid}/avatar`)),
-      5000
-    );
+    // Best-effort cleanup of a legacy avatar from an older app version;
+    // most accounts never had one, so this isn't awaited before deleting
+    // the account itself.
+    deleteObject(storageRef(storage, `avatars/${uid}/avatar`)).catch(() => {});
   }
 
   await deleteUser(user);

@@ -29,7 +29,7 @@ export default function LoginPage() {
     try {
       await login(email, password);
       router.replace("/Dashboard");
-    } catch (err) {
+    } catch {
       setErrorMsg("E-Mail oder Passwort ist falsch.");
     } finally {
       setLoading(false);

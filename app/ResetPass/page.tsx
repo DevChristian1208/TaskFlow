@@ -6,7 +6,6 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { auth } from "@/lib/firebase";
 import { sendPasswordResetEmail } from "firebase/auth";
-import { FirebaseError } from "firebase/app";
 
 const inputClass =
   "input-autofill-fix mt-1 w-full h-11 roomy:h-14 rounded-2xl border border-border bg-card px-4 text-foreground placeholder:text-muted-foreground shadow-apple-sm focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/20 transition-all duration-200 ease-apple";
@@ -33,8 +32,7 @@ export default function ResetPassword() {
     try {
       await sendPasswordResetEmail(auth, email.trim());
       setSent(true);
-    } catch (e) {
-      const fe = e as FirebaseError;
+    } catch {
       setErr("E-Mail konnte nicht gesendet werden.");
     } finally {
       setLoading(false);

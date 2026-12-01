@@ -34,7 +34,7 @@ export default function PrivacyPolicy() {
             <h1 className="text-3xl font-bold text-gray-900">
               Datenschutzerklärung
             </h1>
-            <p className="mt-1 text-sm text-gray-600">Stand: September 2026</p>
+            <p className="mt-1 text-sm text-gray-600">Stand: November 2026</p>
           </header>
 
           <section className="space-y-6 text-gray-800 leading-relaxed">
@@ -62,8 +62,9 @@ export default function PrivacyPolicy() {
                 2. Hosting &amp; Server-Logfiles
               </h2>
               <p className="mt-2">
-                Diese Website wird bei Vercel Inc., 340 S Lemon Ave #4133,
-                Walnut, CA 91789, USA, gehostet. Beim Aufruf von Taskflow
+                Diese Website wird bei Vercel Inc. gehostet (Kontaktadresse
+                laut Vercels eigener Datenschutzerklärung: 440 N Barranca
+                Avenue #4133, Covina, CA 91723, USA). Beim Aufruf von Taskflow
                 erhebt Vercel automatisch technisch notwendige Informationen
                 (sog. Server-Logfiles), u. a. IP-Adresse, Datum und Uhrzeit
                 des Zugriffs, aufgerufene Seite, Browsertyp und
@@ -152,6 +153,14 @@ export default function PrivacyPolicy() {
                 Grundlage der EU-Standardvertragsklauseln.
               </p>
               <p className="mt-2">
+                Ein eigenständiges Hochladen von Profilbildern ist in der
+                aktuellen Version von Taskflow nicht mehr möglich. Beim
+                endgültigen Löschen deines Kontos (siehe Abschnitt 6) wird
+                dennoch zusätzlich versucht, ein eventuell aus einer älteren
+                Version noch vorhandenes Profilbild aus Firebase Storage zu
+                entfernen.
+              </p>
+              <p className="mt-2">
                 Weitere Informationen findest du unter:
                 <br />
                 <a
@@ -171,11 +180,12 @@ export default function PrivacyPolicy() {
               </h2>
               <p className="mt-2">
                 Taskflow speichert einige Einstellungen ausschließlich lokal
-                in deinem Browser (Local- bzw. Session-Storage), z. B. das
-                gewählte Farbschema, die zuletzt aktive Board-Auswahl sowie
-                einen Hinweis, ob du an einem Tag bereits über fällige Tasks
-                benachrichtigt wurdest. Diese Daten verlassen deinen Browser
-                nicht und werden nicht an den Verantwortlichen übertragen.
+                in deinem Browser (Local- bzw. Session-Storage), namentlich:
+                die Hell-/Dunkelmodus-Einstellung, die gewählte Akzentfarbe,
+                die zuletzt aktive Board-Auswahl sowie einen Hinweis, ob du an
+                einem Tag bereits über fällige Tasks benachrichtigt wurdest.
+                Diese Daten verlassen deinen Browser nicht und werden nicht an
+                den Verantwortlichen übertragen.
               </p>
               <p className="mt-2">
                 Zusätzlich setzt Taskflow ein technisch notwendiges Cookie
@@ -186,8 +196,15 @@ export default function PrivacyPolicy() {
                 der Seitenleiste zu merken. Es dient ausschließlich der
                 Funktionalität, nicht der Analyse oder Werbung.
                 Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO bzw. § 25 Abs.
-                2 Nr. 2 TTDSG; eine Einwilligung ist für dieses rein
+                2 Nr. 2 TDDDG; eine Einwilligung ist für dieses rein
                 funktionale Cookie nicht erforderlich.
+              </p>
+              <p className="mt-2">
+                Wenn du Erinnerungen für fällige Tasks aktivierst, fragt dein
+                Browser dich um Erlaubnis für Benachrichtigungen
+                (Web-Notifications-API). Diese Erinnerungen werden lokal in
+                deinem Browser ausgelöst; dabei werden keine Daten an den
+                Verantwortlichen oder Dritte übertragen.
               </p>
             </div>
 

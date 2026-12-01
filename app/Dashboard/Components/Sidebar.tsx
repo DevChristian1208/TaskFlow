@@ -52,7 +52,7 @@ export function DashboardSidebar() {
     <Sidebar className="border-r border-sidebar-border glass">
       <SidebarContent className="flex h-full flex-col justify-between px-4 py-7">
         <div className="flex flex-col items-center gap-6 w-full">
-          <Image src="/Taskflow.png" alt="logo" width={148} height={148} />
+          <Image src="/Taskflow.png" alt="logo" width={148} height={148} priority />
 
           <BoardSwitcher />
 

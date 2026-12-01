@@ -50,11 +50,11 @@ export default function AddTask() {
     createdAt: number;
   };
 
-  const contactsPath = (user as any)?.isGuest
+  const contactsPath = user?.isGuest
     ? `guestContacts/${user?.uid}`
     : `contacts/${user?.uid}`;
 
-  const tasksPath = (user as any)?.isGuest
+  const tasksPath = user?.isGuest
     ? `guestTasks/${user?.uid}`
     : `tasks/${user?.uid}`;
 
@@ -259,7 +259,7 @@ export default function AddTask() {
 
           <CategoryPicker
             userId={user?.uid}
-            isGuest={(user as any)?.isGuest}
+            isGuest={user?.isGuest}
             value={category}
             onChange={setCategory}
             label="Category*"

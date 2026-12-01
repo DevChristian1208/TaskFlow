@@ -38,7 +38,7 @@ export function BoardProvider({ children }: { children: React.ReactNode }) {
   const [loading, setLoading] = useState(true);
   const attemptedDefaultFor = useRef<string | null>(null);
 
-  const isGuest = (user as any)?.isGuest;
+  const isGuest = user?.isGuest;
   const boardsPath = isGuest ? `guestBoards/${user?.uid}` : `boards/${user?.uid}`;
   const storageKey = user?.uid ? `taskflow_active_board_${user.uid}` : "";
 

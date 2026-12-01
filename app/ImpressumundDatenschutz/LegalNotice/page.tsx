@@ -32,13 +32,13 @@ export default function LegalNotice() {
         <div className="mx-auto w-full max-w-3xl rounded-2xl bg-white shadow-sm p-6 sm:p-8">
           <header className="mb-8">
             <h1 className="text-3xl font-bold text-gray-900">Impressum</h1>
-            <p className="mt-1 text-sm text-gray-600">Stand: September 2026</p>
+            <p className="mt-1 text-sm text-gray-600">Stand: November 2026</p>
           </header>
 
           <section className="space-y-6 text-gray-800 leading-relaxed">
             <div>
               <h2 className="text-xl font-semibold text-gray-900">
-                Angaben gemäß § 5 TMG
+                Angaben gemäß § 5 DDG
               </h2>
               <p className="mt-2">
                 Christian Seidel
@@ -95,12 +95,13 @@ export default function LegalNotice() {
                 Haftung für Inhalte
               </h2>
               <p className="mt-2">
-                Als Diensteanbieter bin ich gemäß § 7 Abs. 1 TMG für eigene
-                Inhalte nach den allgemeinen Gesetzen verantwortlich. Nach §§
-                8–10 TMG bin ich jedoch nicht verpflichtet, übermittelte oder
-                gespeicherte fremde Informationen zu überwachen oder nach
-                Umständen zu forschen, die auf eine rechtswidrige Tätigkeit
-                hinweisen.
+                Als Diensteanbieter bin ich für eigene Inhalte auf diesen
+                Seiten nach den allgemeinen Gesetzen verantwortlich. Nach § 7
+                DDG in Verbindung mit Art. 4 bis 8 der Verordnung (EU)
+                2022/2065 (Digital Services Act) bin ich als Diensteanbieter
+                jedoch nicht verpflichtet, übermittelte oder gespeicherte
+                fremde Informationen zu überwachen oder nach Umständen zu
+                forschen, die auf eine rechtswidrige Tätigkeit hinweisen.
               </p>
             </div>
 

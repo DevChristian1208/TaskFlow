@@ -34,7 +34,7 @@ export default function RegisterPage() {
       await register(email, password, name);
       refreshUser();
       setSuccess(true);
-    } catch (err: any) {
+    } catch {
       setErrorMsg("Registrierung fehlgeschlagen.");
     } finally {
       setLoading(false);

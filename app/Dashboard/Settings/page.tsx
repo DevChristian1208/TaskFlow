@@ -46,7 +46,7 @@ export default function SettingsPage() {
   const { boards, createBoard, renameBoard, deleteBoard } = useBoards();
   const router = useRouter();
 
-  const isGuest = (user as any)?.isGuest;
+  const isGuest = user?.isGuest;
 
   const [mounted, setMounted] = useState(false);
   const [name, setName] = useState("");

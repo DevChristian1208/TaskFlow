@@ -159,15 +159,15 @@ export default function Board() {
     setMounted(true);
   }, []);
 
-  const basePath = (user as any)?.isGuest
+  const basePath = user?.isGuest
     ? `guestTasks/${user?.uid}`
     : `tasks/${user?.uid}`;
 
-  const contactsPath = (user as any)?.isGuest
+  const contactsPath = user?.isGuest
     ? `guestContacts/${user?.uid}`
     : `contacts/${user?.uid}`;
 
-  const categoriesPath = (user as any)?.isGuest
+  const categoriesPath = user?.isGuest
     ? `guestCategories/${user?.uid}`
     : `categories/${user?.uid}`;
 
@@ -299,6 +299,8 @@ export default function Board() {
     },
   };
 
+  /* eslint-disable react-hooks/purity -- runs only inside this drag-end
+     event handler (never during render), so Date.now() here is safe. */
   async function handleDragEnd(result: DropResult) {
     const { source, destination, draggableId } = result;
     if (!destination || !user?.uid) return;
@@ -319,7 +321,7 @@ export default function Board() {
       .sort(byOrder);
     destColumn.splice(destination.index, 0, task);
 
-    const updates: Record<string, any> = {};
+    const updates: Record<string, number | Task["status"]> = {};
     destColumn.forEach((t, i) => {
       updates[`${t.id}/order`] = i;
     });
@@ -369,6 +371,7 @@ export default function Board() {
       }
     }
   }
+  /* eslint-enable react-hooks/purity */
 
   async function deleteTask(id: string) {
     if (!user?.uid) return;
@@ -533,7 +536,7 @@ export default function Board() {
       </div>
 
       <div className="flex flex-wrap items-center gap-3 mb-8 md:mb-12">
-        <div className="relative flex-1 min-w-[160px]">
+        <div className="relative flex-1 basis-full sm:basis-auto min-w-[160px]">
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <input
             value={search}
@@ -545,7 +548,7 @@ export default function Board() {
 
         <select
           value={filterPriority}
-          onChange={(e) => setFilterPriority(e.target.value as any)}
+          onChange={(e) => setFilterPriority(e.target.value as "all" | "urgent" | "medium" | "low")}
           className="shrink-0 h-11 rounded-full border border-border bg-card px-4 shadow-apple-sm outline-none focus:ring-2 focus:ring-ring transition-shadow duration-200 ease-apple"
         >
           <option value="all">Alle Prioritäten</option>
@@ -898,7 +901,7 @@ export default function Board() {
 
             <CategoryPicker
               userId={user?.uid}
-              isGuest={(user as any)?.isGuest}
+              isGuest={user?.isGuest}
               value={editForm.category}
               onChange={(name) =>
                 setEditForm((f) => ({ ...f, category: name }))

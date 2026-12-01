@@ -63,7 +63,7 @@ export default function MainContent() {
   useEffect(() => {
     if (!user?.uid) return;
 
-    const basePath = (user as any).isGuest
+    const basePath = user.isGuest
       ? `guestTasks/${user.uid}`
       : `tasks/${user.uid}`;
 
@@ -133,6 +133,8 @@ export default function MainContent() {
     });
 
     sessionStorage.setItem(flagKey, "1");
+    // Depends on .length, not the array, to avoid re-running every render.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [notifPermission, upcomingTasks.length]);
 
   function requestNotifications() {

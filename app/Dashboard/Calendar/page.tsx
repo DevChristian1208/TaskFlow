@@ -117,9 +117,13 @@ export default function CalendarPage() {
   const editAssignedRef = useRef<HTMLDivElement>(null);
   const [commentText, setCommentText] = useState("");
 
-  useEffect(() => setMounted(true), []);
+  useEffect(() => {
+    // SSR/CSR hydration guard, not a cascading state sync.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setMounted(true);
+  }, []);
 
-  const isGuest = (user as any)?.isGuest;
+  const isGuest = user?.isGuest;
   const basePath = isGuest ? `guestTasks/${user?.uid}` : `tasks/${user?.uid}`;
   const contactsPath = isGuest
     ? `guestContacts/${user?.uid}`
@@ -201,8 +205,6 @@ export default function CalendarPage() {
   const cells = buildGrid(viewMonth);
   const today = new Date();
 
-  const getColor = (name: string) =>
-    contacts.find((c) => c.name === name)?.color || "#6f6fff";
   const getCategoryColor = (name?: string) => categoryColor(categories, name);
 
   function tasksForDate(date: Date) {
@@ -388,7 +390,7 @@ export default function CalendarPage() {
       </div>
 
       <div className="flex flex-wrap items-center gap-3 mb-6">
-        <div className="relative flex-1 min-w-[160px]">
+        <div className="relative flex-1 basis-full sm:basis-auto min-w-[160px]">
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <input
             value={search}
@@ -400,7 +402,7 @@ export default function CalendarPage() {
 
         <select
           value={filterPriority}
-          onChange={(e) => setFilterPriority(e.target.value as any)}
+          onChange={(e) => setFilterPriority(e.target.value as "all" | "urgent" | "medium" | "low")}
           className="shrink-0 h-11 rounded-full border border-border bg-card px-4 shadow-apple-sm outline-none focus:ring-2 focus:ring-ring transition-shadow duration-200 ease-apple"
         >
           <option value="all">Alle Prioritäten</option>
@@ -462,7 +464,7 @@ export default function CalendarPage() {
             </div>
 
             <div className="grid grid-cols-7 gap-1">
-              {cells.map((cell, i) => {
+              {cells.map((cell) => {
                 const iso = toIso(cell.date);
                 const dayTasks = tasksForDate(cell.date);
                 const isToday = sameDay(cell.date, today);

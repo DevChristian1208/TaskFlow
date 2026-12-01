@@ -58,11 +58,11 @@ export default function Contacts() {
     "#a55eea",
   ];
 
-  const basePath = (user as any)?.isGuest
+  const basePath = user?.isGuest
     ? `guestContacts/${user?.uid}`
     : `contacts/${user?.uid}`;
 
-  const tasksPath = (user as any)?.isGuest
+  const tasksPath = user?.isGuest
     ? `guestTasks/${user?.uid}`
     : `tasks/${user?.uid}`;
 

@@ -22,7 +22,11 @@ export default function DatePicker({
   const today = new Date();
 
   useEffect(() => {
+    // Resets the visible month whenever the popover opens; intentional.
     if (open) setViewMonth(selected || new Date());
+    // Deliberately omits `selected` (new Date object every render) to
+    // avoid firing on every render.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
   useEffect(() => {
