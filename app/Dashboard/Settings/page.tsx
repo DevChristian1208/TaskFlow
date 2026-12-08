@@ -5,10 +5,9 @@ import { useTheme } from "next-themes";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/Context/AuthContext";
 import { useBoards } from "@/lib/Context/BoardContext";
-import { auth, db } from "@/lib/firebase";
+import { auth } from "@/lib/firebase";
 import { deleteAccount, reauthenticate } from "@/lib/auth";
 import { updateProfile, signOut } from "firebase/auth";
-import { ref, get } from "firebase/database";
 import {
   ACCENT_COLORS,
   applyAccentColor,
@@ -26,19 +25,18 @@ import {
   Palette,
   Bell,
   LayoutGrid,
-  Download,
   LogOut,
   KeyRound,
   Check,
   Sun,
   Moon,
-  Laptop,
   Pencil,
   Trash2,
   Plus,
   AlertTriangle,
 } from "lucide-react";
 import Link from "next/link";
+import GuestBoardHint from "../Components/GuestBoardHint";
 
 export default function SettingsPage() {
   const { user, refreshUser } = useAuth();
@@ -47,6 +45,8 @@ export default function SettingsPage() {
   const router = useRouter();
 
   const isGuest = user?.isGuest;
+  // Anything other than "dark" (e.g. a leftover "system" value) renders light.
+  const activeTheme = theme === "dark" ? "dark" : "light";
 
   const [mounted, setMounted] = useState(false);
   const [name, setName] = useState("");
@@ -58,7 +58,7 @@ export default function SettingsPage() {
   const [renamingId, setRenamingId] = useState<string | null>(null);
   const [renameValue, setRenameValue] = useState("");
   const [newBoardName, setNewBoardName] = useState("");
-  const [exporting, setExporting] = useState(false);
+  const [showGuestBoardHint, setShowGuestBoardHint] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [deletePassword, setDeletePassword] = useState("");
   const [deleteError, setDeleteError] = useState("");
@@ -137,51 +137,6 @@ export default function SettingsPage() {
       }
     } finally {
       setDeleting(false);
-    }
-  }
-
-  async function exportData() {
-    if (!user?.uid) return;
-    setExporting(true);
-
-    const paths = isGuest
-      ? {
-          tasks: `guestTasks/${user.uid}`,
-          contacts: `guestContacts/${user.uid}`,
-          categories: `guestCategories/${user.uid}`,
-          boards: `guestBoards/${user.uid}`,
-        }
-      : {
-          tasks: `tasks/${user.uid}`,
-          contacts: `contacts/${user.uid}`,
-          categories: `categories/${user.uid}`,
-          boards: `boards/${user.uid}`,
-        };
-
-    try {
-      const entries = await Promise.all(
-        Object.entries(paths).map(async ([key, path]) => {
-          const snap = await get(ref(db, path));
-          return [key, snap.exists() ? snap.val() : {}] as const;
-        })
-      );
-
-      const data = Object.fromEntries(entries);
-      const blob = new Blob([JSON.stringify(data, null, 2)], {
-        type: "application/json",
-      });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `taskflow-export-${new Date()
-        .toISOString()
-        .slice(0, 10)}.json`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-    } finally {
-      setExporting(false);
     }
   }
 
@@ -279,7 +234,6 @@ export default function SettingsPage() {
               {[
                 { value: "light", label: "Hell", icon: Sun },
                 { value: "dark", label: "Dunkel", icon: Moon },
-                { value: "system", label: "System", icon: Laptop },
               ].map((opt) => {
                 const Icon = opt.icon;
                 return (
@@ -287,8 +241,8 @@ export default function SettingsPage() {
                     key={opt.value}
                     type="button"
                     onClick={() => setTheme(opt.value)}
-                    className={`flex-1 flex items-center justify-center gap-1.5 h-9 rounded-full text-xs font-medium transition-all duration-200 ease-apple ${
-                      theme === opt.value
+                    className={`flex-1 flex items-center justify-center gap-1.5 h-9 rounded-full text-xs font-medium cursor-pointer transition-all duration-200 ease-apple ${
+                      activeTheme === opt.value
                         ? "bg-card text-foreground shadow-apple-sm"
                         : "text-muted-foreground hover:text-foreground"
                     }`}
@@ -412,43 +366,34 @@ export default function SettingsPage() {
             </div>
           ))}
 
-          <form onSubmit={handleCreateBoard} className="flex items-center gap-2 pt-2">
-            <input
-              value={newBoardName}
-              onChange={(e) => setNewBoardName(e.target.value)}
-              placeholder="Neues Board…"
-              className="flex-1 h-10 rounded-xl border border-border px-3 bg-background outline-none focus:ring-2 focus:ring-ring transition-shadow duration-200 ease-apple text-sm"
-            />
-            <button
-              type="submit"
-              disabled={!newBoardName.trim()}
-              className="h-10 w-10 shrink-0 rounded-xl bg-muted flex items-center justify-center hover:bg-accent disabled:opacity-50 transition-colors duration-150 ease-apple"
-            >
-              <Plus size={16} />
-            </button>
-          </form>
-        </CardContent>
-      </Card>
-
-      <Card className="bg-card border border-border rounded-2xl shadow-apple-sm">
-        <CardHeader className="flex flex-row items-center gap-3">
-          <div className="h-9 w-9 rounded-full flex items-center justify-center bg-primary/10 text-primary">
-            <Download className="h-5 w-5" />
-          </div>
-          <CardTitle>Daten</CardTitle>
-        </CardHeader>
-        <CardContent className="flex items-center justify-between gap-4">
-          <p className="text-sm text-muted-foreground">
-            Alle Tasks, Kontakte, Kategorien und Boards als JSON-Datei
-            herunterladen.
-          </p>
-          <button
-            onClick={exportData}
-            disabled={exporting}
-            className="shrink-0 px-4 py-2 rounded-full border border-border bg-card text-sm font-medium hover:bg-accent transition-colors duration-200 ease-apple disabled:opacity-50"
-          >
-            {exporting ? "Exportiere…" : "Exportieren"}
-          </button>
+          {isGuest ? (
+            <div className="pt-2 space-y-2">
+              <button
+                type="button"
+                onClick={() => setShowGuestBoardHint(true)}
+                className="w-full flex items-center gap-2 rounded-xl px-3 py-2 text-left text-sm font-medium text-primary hover:bg-accent transition-colors duration-150 ease-apple"
+              >
+                <Plus size={16} /> Neues Board
+              </button>
+              {showGuestBoardHint && <GuestBoardHint />}
+            </div>
+          ) : (
+            <form onSubmit={handleCreateBoard} className="flex items-center gap-2 pt-2">
+              <input
+                value={newBoardName}
+                onChange={(e) => setNewBoardName(e.target.value)}
+                placeholder="Neues Board…"
+                className="flex-1 h-10 rounded-xl border border-border px-3 bg-background outline-none focus:ring-2 focus:ring-ring transition-shadow duration-200 ease-apple text-sm"
+              />
+              <button
+                type="submit"
+                disabled={!newBoardName.trim()}
+                className="h-10 w-10 shrink-0 rounded-xl bg-muted flex items-center justify-center hover:bg-accent disabled:opacity-50 transition-colors duration-150 ease-apple"
+              >
+                <Plus size={16} />
+              </button>
+            </form>
+          )}
         </CardContent>
       </Card>
 

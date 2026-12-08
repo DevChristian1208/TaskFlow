@@ -30,6 +30,7 @@ import {
 import CategoryPicker, { Category, categoryColor } from "@/components/CategoryPicker";
 import SubtaskList, { Subtask } from "@/components/SubtaskList";
 import DatePicker from "@/components/DatePicker";
+import FilterSelect from "@/components/FilterSelect";
 import { parseIsoDate, toIso } from "@/lib/calendarUtils";
 
 type ActivityEntry = {
@@ -490,19 +491,6 @@ export default function Board() {
     });
   }
 
-  async function bulkMove(status: Task["status"]) {
-    if (!user?.uid || selectedIds.size === 0) return;
-    await Promise.all(
-      [...selectedIds].map((id, i) =>
-        update(ref(db, `${basePath}/${id}`), {
-          status,
-          order: Date.now() + i,
-        })
-      )
-    );
-    setSelectedIds(new Set());
-  }
-
   async function bulkDelete() {
     if (!user?.uid || selectedIds.size === 0) return;
     await Promise.all(
@@ -563,21 +551,19 @@ export default function Board() {
           />
         </div>
 
-        <select
+        <FilterSelect
           value={filterPriority}
           onChange={(e) => setFilterPriority(e.target.value as "all" | "urgent" | "medium" | "low")}
-          className="shrink-0 h-11 rounded-full border border-border bg-card px-4 shadow-apple-sm outline-none focus:ring-2 focus:ring-ring transition-shadow duration-200 ease-apple"
         >
           <option value="all">Alle Prioritäten</option>
           <option value="urgent">Urgent</option>
           <option value="medium">Medium</option>
           <option value="low">Low</option>
-        </select>
+        </FilterSelect>
 
-        <select
+        <FilterSelect
           value={filterCategory}
           onChange={(e) => setFilterCategory(e.target.value)}
-          className="shrink-0 h-11 rounded-full border border-border bg-card px-4 shadow-apple-sm outline-none focus:ring-2 focus:ring-ring transition-shadow duration-200 ease-apple"
         >
           <option value="all">Alle Kategorien</option>
           {categories.map((c) => (
@@ -585,12 +571,11 @@ export default function Board() {
               {c.name}
             </option>
           ))}
-        </select>
+        </FilterSelect>
 
-        <select
+        <FilterSelect
           value={filterAssignee}
           onChange={(e) => setFilterAssignee(e.target.value)}
-          className="shrink-0 h-11 rounded-full border border-border bg-card px-4 shadow-apple-sm outline-none focus:ring-2 focus:ring-ring transition-shadow duration-200 ease-apple"
         >
           <option value="all">Alle Kontakte</option>
           {contacts.map((c) => (
@@ -598,7 +583,7 @@ export default function Board() {
               {c.name}
             </option>
           ))}
-        </select>
+        </FilterSelect>
 
         {hasActiveFilters && (
           <button
@@ -1110,22 +1095,6 @@ export default function Board() {
           <span className="text-sm font-medium pl-2 sm:pl-3">
             {selectedIds.size} ausgewählt
           </span>
-
-          <select
-            onChange={(e) => {
-              if (e.target.value) bulkMove(e.target.value as Task["status"]);
-              e.target.value = "";
-            }}
-            defaultValue=""
-            className="h-10 rounded-full border border-border bg-card px-3 text-sm outline-none focus:ring-2 focus:ring-ring transition-shadow duration-200 ease-apple"
-          >
-            <option value="" disabled>
-              Verschieben nach…
-            </option>
-            <option value="todo">To Do</option>
-            <option value="progress">In Progress</option>
-            <option value="done">Done</option>
-          </select>
 
           <button
             onClick={bulkDelete}

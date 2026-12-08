@@ -18,6 +18,7 @@ import CategoryPicker, {
 } from "@/components/CategoryPicker";
 import SubtaskList, { Subtask } from "@/components/SubtaskList";
 import DatePicker from "@/components/DatePicker";
+import FilterSelect from "@/components/FilterSelect";
 import {
   ChevronLeft,
   ChevronRight,
@@ -400,16 +401,15 @@ export default function CalendarPage() {
           />
         </div>
 
-        <select
+        <FilterSelect
           value={filterPriority}
           onChange={(e) => setFilterPriority(e.target.value as "all" | "urgent" | "medium" | "low")}
-          className="shrink-0 h-11 rounded-full border border-border bg-card px-4 shadow-apple-sm outline-none focus:ring-2 focus:ring-ring transition-shadow duration-200 ease-apple"
         >
           <option value="all">Alle Prioritäten</option>
           <option value="urgent">Urgent</option>
           <option value="medium">Medium</option>
           <option value="low">Low</option>
-        </select>
+        </FilterSelect>
       </div>
 
       <DragDropContext onDragEnd={handleDragEnd}>

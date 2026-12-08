@@ -3,8 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Plus, Check, Pencil, Trash2, LayoutGrid } from "lucide-react";
 import { useBoards } from "@/lib/Context/BoardContext";
+import { useAuth } from "@/lib/Context/AuthContext";
+import GuestBoardHint from "./GuestBoardHint";
 
 export default function BoardSwitcher() {
+  const { user } = useAuth();
   const { boards, activeBoardId, setActiveBoardId, createBoard, renameBoard, deleteBoard } =
     useBoards();
 
@@ -125,6 +128,10 @@ export default function BoardSwitcher() {
             >
               <Plus size={15} /> Neues Board
             </button>
+          ) : user?.isGuest ? (
+            <div className="p-1 mt-1">
+              <GuestBoardHint />
+            </div>
           ) : (
             <div className="flex items-center gap-2 p-1 mt-1">
               <input

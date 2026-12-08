@@ -11,17 +11,17 @@ Zum Ausprobieren ist keine Registrierung nötig: Auf der Login-Seite **„Als Ga
 ## Funktionen
 
 - **Kanban-Board** mit den Spalten To Do, In Progress und Done. Tasks lassen sich per Drag & Drop verschieben und sortieren.
-- **Mehrere Boards**, die sich anlegen, umbenennen, löschen und wechseln lassen
+- **Mehrere Boards** für registrierte Nutzer: anlegen, umbenennen, löschen und wechseln
 - **Tasks** mit Beschreibung, Priorität, eigener Kategorie, Fälligkeitsdatum, Unteraufgaben, Wiederholung (täglich, wöchentlich, monatlich) und zugewiesenen Kontakten
 - **Kommentare und Aktivitätsverlauf** für jeden Task
 - **Suche und Filter** nach Priorität, Kategorie und Kontakt
-- **Mehrfachauswahl** zum gemeinsamen Verschieben oder Löschen sowie ein **Papierkorb** mit Wiederherstellen
+- **Mehrfachauswahl** zum gemeinsamen Löschen sowie ein **Papierkorb** mit Wiederherstellen
 - **Kalender** mit Monatsansicht: Tasks per Drag & Drop auf einen anderen Tag legen oder Tasks ohne Datum einplanen
 - **Dashboard** mit Statusübersicht, Prioritäten und bald fälligen Tasks, auf Wunsch mit Browser-Benachrichtigungen
 - **Kontakte** mit Übersicht der zugewiesenen Tasks
-- **Hell- und Dunkelmodus** (manuell oder nach Systemeinstellung) sowie wählbare Akzentfarbe
+- **Hell- und Dunkelmodus** sowie wählbare Akzentfarbe
 - **Konten:** Registrierung, Login, Passwort zurücksetzen und Gast-Zugang mit Beispieldaten
-- **Datenexport** als JSON und **Konto löschen** samt aller Daten
+- **Konto löschen** samt aller Daten
 - **Responsive** für Smartphone, Tablet und Desktop
 
 ## Screenshots

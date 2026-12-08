@@ -96,7 +96,8 @@ export function BoardProvider({ children }: { children: React.ReactNode }) {
   }
 
   async function createBoard(name: string) {
-    if (!user?.uid || !name.trim()) return;
+    // Guests are limited to their single demo board.
+    if (!user?.uid || isGuest || !name.trim()) return;
     const newRef = await push(ref(db, boardsPath), {
       name: name.trim(),
       createdAt: Date.now(),
