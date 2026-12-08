@@ -97,7 +97,7 @@ export default function AddTask() {
   }
 
   async function save() {
-    if (!user?.uid) return;
+    if (!user?.uid || !title.trim()) return;
 
     const taskRef = await push(ref(db, tasksPath), {
       title,
@@ -293,7 +293,8 @@ export default function AddTask() {
 
       <button
         onClick={save}
-        className="mt-12 bg-primary hover:opacity-90 text-primary-foreground rounded-full px-8 py-3.5 font-semibold shadow-apple-md transition-opacity duration-200 ease-apple"
+        disabled={!title.trim()}
+        className="mt-12 bg-primary hover:opacity-90 text-primary-foreground rounded-full px-8 py-3.5 font-semibold shadow-apple-md transition-opacity duration-200 ease-apple disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:opacity-50"
       >
         Create Task
       </button>

@@ -7,6 +7,14 @@ export function toIso(date: Date) {
   return `${y}-${m}-${d}`;
 }
 
+// new Date("YYYY-MM-DD") parses as UTC midnight, which shifts to the wrong
+// local calendar day in timezones behind UTC. Parse the components directly
+// so the result is always local midnight on the intended day.
+export function parseIsoDate(iso: string) {
+  const [y, m, d] = iso.split("-").map(Number);
+  return new Date(y, m - 1, d);
+}
+
 export function sameDay(a: Date, b: Date) {
   return (
     a.getFullYear() === b.getFullYear() &&

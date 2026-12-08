@@ -30,6 +30,7 @@ import {
 import CategoryPicker, { Category, categoryColor } from "@/components/CategoryPicker";
 import SubtaskList, { Subtask } from "@/components/SubtaskList";
 import DatePicker from "@/components/DatePicker";
+import { parseIsoDate, toIso } from "@/lib/calendarUtils";
 
 type ActivityEntry = {
   type: "comment" | "system";
@@ -102,11 +103,11 @@ function isOverdue(task: Task) {
   if (!task.dueDate || task.status === "done") return false;
   const today = new Date();
   today.setHours(0, 0, 0, 0);
-  return new Date(task.dueDate) < today;
+  return parseIsoDate(task.dueDate) < today;
 }
 
 function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString("de-DE", {
+  return parseIsoDate(iso).toLocaleDateString("de-DE", {
     day: "2-digit",
     month: "short",
     year: "numeric",
@@ -316,10 +317,26 @@ export default function Board() {
     const newStatus = destination.droppableId as Task["status"];
     const statusChanged = task.status !== newStatus;
 
+    // destination.index is relative to the rendered (filtered) column, not
+    // the full column, so map it to a real position via its visible
+    // neighbors rather than splicing at that index directly.
+    const visibleDestItems = columns[newStatus].items.filter(
+      (t) => t.id !== draggableId
+    );
+    const neighborBefore = visibleDestItems[destination.index - 1];
+    const neighborAfter = visibleDestItems[destination.index];
+
     const destColumn = activeTasks
       .filter((t) => t.status === newStatus && t.id !== draggableId)
       .sort(byOrder);
-    destColumn.splice(destination.index, 0, task);
+
+    let insertAt = destColumn.length;
+    if (neighborAfter) {
+      insertAt = destColumn.findIndex((t) => t.id === neighborAfter.id);
+    } else if (neighborBefore) {
+      insertAt = destColumn.findIndex((t) => t.id === neighborBefore.id) + 1;
+    }
+    destColumn.splice(insertAt, 0, task);
 
     const updates: Record<string, number | Task["status"]> = {};
     destColumn.forEach((t, i) => {
@@ -1052,7 +1069,7 @@ export default function Board() {
                       <p className="font-medium truncate">{task.title}</p>
                       <p className="text-xs text-muted-foreground">
                         Gelöscht am {formatDate(
-                          new Date(task.deletedAt || 0).toISOString()
+                          toIso(new Date(task.deletedAt || 0))
                         )}
                       </p>
                     </div>

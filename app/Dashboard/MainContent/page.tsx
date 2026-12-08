@@ -16,6 +16,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { db } from "@/lib/firebase";
 import { ref, onValue } from "firebase/database";
+import { parseIsoDate } from "@/lib/calendarUtils";
 
 type Status = "todo" | "progress" | "done";
 type Priority = "low" | "medium" | "urgent";
@@ -35,13 +36,13 @@ type Task = {
 function daysUntil(dueDate: string) {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
-  const due = new Date(dueDate);
+  const due = parseIsoDate(dueDate);
   due.setHours(0, 0, 0, 0);
   return Math.round((due.getTime() - today.getTime()) / 86400000);
 }
 
 function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString("de-DE", {
+  return parseIsoDate(iso).toLocaleDateString("de-DE", {
     day: "2-digit",
     month: "short",
   });

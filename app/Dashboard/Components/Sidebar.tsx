@@ -61,7 +61,12 @@ export function DashboardSidebar() {
               <SidebarMenu className="space-y-1.5">
                 {menuItems.map((item) => {
                   const Icon = item.icon;
-                  const active = pathname === item.href;
+                  // /Dashboard renders the same page as /Dashboard/MainContent
+                  // and is where login redirects, so highlight it there too.
+                  const active =
+                    pathname === item.href ||
+                    (item.href === "/Dashboard/MainContent" &&
+                      pathname === "/Dashboard");
 
                   return (
                     <SidebarMenuItem key={item.href}>
