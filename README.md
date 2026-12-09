@@ -6,6 +6,8 @@ Kanban-Taskmanager mit Drag & Drop, Kalender und Kontaktverwaltung, gebaut mit N
 
 Zum Ausprobieren ist keine Registrierung nötig: Auf der Login-Seite **„Als Gast fortfahren“** wählen. Das Gastkonto startet mit Beispieldaten.
 
+> TaskFlow ist ein privates, nicht-kommerzielles Lern- und Portfolio-Projekt. Bitte gib in der Demo nur Testdaten ein.
+
 ![Kanban-Board von TaskFlow](docs/screenshots/board.png)
 
 ## Funktionen
@@ -90,3 +92,7 @@ components/                       Wiederverwendbare UI-Komponenten
 lib/                              Firebase-Setup, Auth- und Board-Context, Hilfsfunktionen
 public/                           Logos und Bilder
 ```
+
+## Lizenz
+
+© 2026 Christian Seidel. Alle Rechte vorbehalten. Der Code ist zur Ansicht veröffentlicht, etwa im Rahmen von Bewerbungen.

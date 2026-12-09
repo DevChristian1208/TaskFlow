@@ -68,7 +68,7 @@ export default function DatePicker({
       </div>
 
       {open && (
-        <div className="absolute mt-2 w-[300px] glass-strong border border-border rounded-2xl shadow-apple-lg z-50 p-4">
+        <div className="absolute mt-2 w-[300px] max-w-full glass-strong border border-border rounded-2xl shadow-apple-lg z-50 p-4">
           <div className="flex items-center justify-between mb-3">
             <button
               type="button"
@@ -113,7 +113,7 @@ export default function DatePicker({
             ))}
           </div>
 
-          <div className="grid grid-cols-7 gap-1">
+          <div className="grid grid-cols-7 gap-1 justify-items-center">
             {cells.map((cell, i) => {
               const isSelected = selected && sameDay(cell.date, selected);
               const isToday = sameDay(cell.date, today);
@@ -126,7 +126,7 @@ export default function DatePicker({
                     onChange(toIso(cell.date));
                     setOpen(false);
                   }}
-                  className={`h-9 w-9 rounded-full text-sm flex items-center justify-center transition-colors duration-150 ease-apple ${
+                  className={`aspect-square w-full max-w-9 rounded-full text-sm flex items-center justify-center transition-colors duration-150 ease-apple ${
                     !cell.inMonth
                       ? "text-muted-foreground/40 hover:bg-accent"
                       : isSelected

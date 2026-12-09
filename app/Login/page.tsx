@@ -52,7 +52,7 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="h-dvh overflow-hidden bg-[#E8E9FF] dark:bg-black flex flex-col transition-colors duration-300">
+    <div className="min-h-dvh bg-[#E8E9FF] dark:bg-black flex flex-col transition-colors duration-300">
       <header className="w-full shrink-0 px-5 py-3 roomy:px-10 roomy:py-8">
         <Image
           src="/taskflow-logo.png"
@@ -64,8 +64,8 @@ export default function LoginPage() {
         />
       </header>
 
-      <div className="flex-1 min-h-0 flex items-center justify-center px-5 pb-4 roomy:px-6 roomy:pb-12">
-        <div className="w-full max-w-md max-h-full overflow-hidden bg-white/70 dark:bg-white/5 backdrop-blur-xl border border-white/40 dark:border-white/10 shadow-xl rounded-3xl p-6 roomy:p-10 transition-all">
+      <div className="flex-1 flex items-center justify-center px-5 pb-4 roomy:px-6 roomy:pb-12">
+        <div className="w-full max-w-md overflow-hidden bg-white/70 dark:bg-white/5 backdrop-blur-xl border border-white/40 dark:border-white/10 shadow-xl rounded-3xl p-6 roomy:p-10 transition-all">
         <h1 className="text-xl roomy:text-3xl font-semibold tracking-tight text-gray-900 dark:text-white text-center mb-1.5 roomy:mb-2">
           Willkommen zurück
         </h1>

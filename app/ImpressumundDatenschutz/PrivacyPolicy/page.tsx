@@ -34,10 +34,19 @@ export default function PrivacyPolicy() {
             <h1 className="text-3xl font-bold text-gray-900">
               Datenschutzerklärung
             </h1>
-            <p className="mt-1 text-sm text-gray-600">Stand: November 2026</p>
+            <p className="mt-1 text-sm text-gray-600">Stand: Dezember 2026</p>
           </header>
 
           <section className="space-y-6 text-gray-800 leading-relaxed">
+            <p>
+              <strong>TaskFlow</strong> ist ein privates, nicht-kommerzielles
+              Lern- und Portfolio-Projekt. Ich setze keine Analyse- oder
+              Tracking-Tools und keine Werbung ein und gebe keine Daten zu
+              Werbezwecken weiter. Bitte verwende beim Ausprobieren nur
+              Testdaten, insbesondere bei Kontakten keine echten Namen,
+              E-Mail-Adressen oder Telefonnummern anderer Personen.
+            </p>
+
             <div>
               <h2 className="text-xl font-semibold text-gray-900">
                 1. Verantwortlicher
@@ -122,16 +131,18 @@ export default function PrivacyPolicy() {
 
               <h3 className="mt-4 font-semibold text-gray-900">Gast-Modus</h3>
               <p className="mt-2">
-                Im Gast-Modus wird über Firebase Authentication ein anonymes,
-                temporäres Konto ohne E-Mail-Adresse oder Passwort erstellt.
-                Es werden keine Namens- oder Kontaktdaten von dir abgefragt.
-                Tasks, Boards, Kontakte und Kategorien, die du als Gast
-                anlegst, werden unter dieser anonymen Kennung ebenfalls in der
-                Firebase Realtime Database gespeichert – getrennt von den
-                Daten registrierter Nutzer – und bleiben so lange bestehen,
-                bis du sie löschst, dein Gast-Konto entfernst oder die
-                Browser-Daten (siehe Abschnitt 5) gelöscht werden. Eine
-                dauerhafte Zuordnung zu deiner Person findet nicht statt.
+                Im Gast-Modus wird über Firebase Authentication ein anonymes
+                Konto ohne E-Mail-Adresse oder Passwort erstellt. Es werden
+                keine Namens- oder Kontaktdaten von dir abgefragt. Tasks,
+                Boards, Kontakte und Kategorien, die du als Gast anlegst,
+                werden unter dieser anonymen Kennung in der Firebase Realtime
+                Database gespeichert, getrennt von den Daten registrierter
+                Nutzer. Sie bleiben gespeichert, bis du dein Gast-Konto unter
+                Einstellungen → „Konto löschen“ entfernst. Meldest du dich ab
+                oder löschst du deine Browser-Daten, ohne das Konto zu löschen,
+                verlierst du den Zugriff; die Daten bleiben dann ohne Bezug zu
+                deiner Person gespeichert. Ich behalte mir vor, nicht mehr
+                genutzte Gast-Konten samt Daten jederzeit zu löschen.
               </p>
             </div>
 
@@ -151,14 +162,6 @@ export default function PrivacyPolicy() {
                 Infrastruktur von Google jedoch nicht vollständig
                 ausgeschlossen. Eine solche Übermittlung erfolgt auf
                 Grundlage der EU-Standardvertragsklauseln.
-              </p>
-              <p className="mt-2">
-                Ein eigenständiges Hochladen von Profilbildern ist in der
-                aktuellen Version von Taskflow nicht mehr möglich. Beim
-                endgültigen Löschen deines Kontos (siehe Abschnitt 6) wird
-                dennoch zusätzlich versucht, ein eventuell aus einer älteren
-                Version noch vorhandenes Profilbild aus Firebase Storage zu
-                entfernen.
               </p>
               <p className="mt-2">
                 Weitere Informationen findest du unter:
@@ -186,6 +189,12 @@ export default function PrivacyPolicy() {
                 einem Tag bereits über fällige Tasks benachrichtigt wurdest.
                 Diese Daten verlassen deinen Browser nicht und werden nicht an
                 den Verantwortlichen übertragen.
+              </p>
+              <p className="mt-2">
+                Außerdem speichert Firebase Authentication deinen
+                Anmeldestatus im Browser (IndexedDB), damit du angemeldet
+                bleibst. Diese Speicherung ist technisch notwendig (§ 25 Abs. 2
+                Nr. 2 TDDDG).
               </p>
               <p className="mt-2">
                 Zusätzlich setzt Taskflow ein technisch notwendiges Cookie
@@ -260,7 +269,7 @@ export default function PrivacyPolicy() {
           <div className="mt-10 flex flex-wrap gap-3">
             <Link
               href="/Login"
-              className="rounded-xl bg-gray-900 px-4 py-2 hover:bg-gray-800"
+              className="rounded-xl bg-gray-900 px-4 py-2 text-white hover:bg-gray-800"
             >
               Zur Startseite
             </Link>

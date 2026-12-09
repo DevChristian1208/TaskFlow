@@ -32,7 +32,7 @@ export default function LegalNotice() {
         <div className="mx-auto w-full max-w-3xl rounded-2xl bg-white shadow-sm p-6 sm:p-8">
           <header className="mb-8">
             <h1 className="text-3xl font-bold text-gray-900">Impressum</h1>
-            <p className="mt-1 text-sm text-gray-600">Stand: November 2026</p>
+            <p className="mt-1 text-sm text-gray-600">Stand: Dezember 2026</p>
           </header>
 
           <section className="space-y-6 text-gray-800 leading-relaxed">
@@ -79,14 +79,25 @@ export default function LegalNotice() {
 
             <div>
               <h2 className="text-xl font-semibold text-gray-900">
-                Projektinformationen
+                Hinweis zum Projekt
               </h2>
               <p className="mt-2">
-                <strong>Taskflow</strong> ist ein webbasiertes
-                Task-Management-Tool mit Benutzerkonten und cloudbasierter
-                Datenspeicherung über Firebase (Google Ireland Limited). Eine
-                dauerhafte Verfügbarkeit oder Fehlerfreiheit wird nicht
-                garantiert.
+                <strong>TaskFlow</strong> ist ein privates, nicht-kommerzielles
+                Lern- und Portfolio-Projekt. Es zeigt meine Kenntnisse in der
+                Webentwicklung, etwa im Rahmen von Bewerbungen. Es werden keine
+                Waren oder Dienstleistungen gegen Entgelt angeboten, es gibt
+                keine Werbung und keine kostenpflichtigen Funktionen.
+              </p>
+              <p className="mt-2">
+                Die Nutzung ist kostenlos und erfolgt auf eigene Verantwortung.
+                Ich übernehme keine Gewähr für Verfügbarkeit, Fehlerfreiheit
+                oder den dauerhaften Erhalt gespeicherter Daten. Konten und
+                Daten können jederzeit gelöscht werden, etwa wenn das Projekt
+                eingestellt wird. Bitte speichere keine wichtigen oder
+                vertraulichen Informationen und keine echten Daten anderer
+                Personen. Die Haftung für Vorsatz und grobe Fahrlässigkeit
+                sowie für Schäden aus der Verletzung von Leben, Körper oder
+                Gesundheit bleibt unberührt.
               </p>
             </div>
 

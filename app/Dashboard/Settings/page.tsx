@@ -154,8 +154,9 @@ export default function SettingsPage() {
             <div className="flex-1">
               <p className="font-medium">Du bist als Gast angemeldet</p>
               <p className="text-sm text-muted-foreground mt-1">
-                Deine Daten bleiben nur in diesem Browser gespeichert.
-                Registriere dich, um sie dauerhaft zu sichern.
+                Deine Daten sind an diese Gast-Sitzung gebunden und nach dem
+                Abmelden nicht mehr erreichbar. Ein eigenes Konto startet ohne
+                die Gast-Daten.
               </p>
             </div>
             <Link
@@ -456,7 +457,7 @@ export default function SettingsPage() {
             <p className="text-sm text-muted-foreground">
               {isGuest
                 ? "Dein Gast-Konto und alle zugehörigen Daten (Tasks, Boards, Kontakte, Kategorien) werden unwiederbringlich gelöscht."
-                : "Dein Konto und alle zugehörigen Daten (Tasks, Boards, Kontakte, Kategorien, Profilbild) werden unwiederbringlich gelöscht. Diese Aktion kann nicht rückgängig gemacht werden."}
+                : "Dein Konto und alle zugehörigen Daten (Tasks, Boards, Kontakte, Kategorien) werden unwiederbringlich gelöscht. Diese Aktion kann nicht rückgängig gemacht werden."}
             </p>
 
             {!isGuest && (
