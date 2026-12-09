@@ -43,6 +43,7 @@ export default function Contacts() {
   const [loading, setLoading] = useState(true);
   const [openCreate, setOpenCreate] = useState(false);
   const [openEdit, setOpenEdit] = useState(false);
+  const [saving, setSaving] = useState(false);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -124,20 +125,27 @@ export default function Contacts() {
 
   async function createContact(e: React.FormEvent) {
     e.preventDefault();
-    if (!user?.uid) return;
+    // `saving` blocks a second submit (e.g. a double-click) from creating a duplicate.
+    if (!user?.uid || saving) return;
+    setSaving(true);
 
-    await push(ref(db, basePath), {
-      name: name.trim(),
-      email: email.trim(),
-      phone: phone.trim(),
-      color: COLORS[Math.floor(Math.random() * COLORS.length)],
-      createdAt: Date.now(),
-    });
+    try {
+      await push(ref(db, basePath), {
+        name: name.trim(),
+        email: email.trim(),
+        phone: phone.trim(),
+        color: COLORS[Math.floor(Math.random() * COLORS.length)],
+        createdAt: Date.now(),
+      });
 
-    setName("");
-    setEmail("");
-    setPhone("");
-    setOpenCreate(false);
+      setName("");
+      setEmail("");
+      setPhone("");
+      setOpenCreate(false);
+    } catch (error) {
+      console.error("Contacts create error:", error);
+    }
+    setSaving(false);
   }
 
   async function saveEdit(e: React.FormEvent) {
@@ -229,7 +237,8 @@ export default function Contacts() {
 
                   <button
                     type="submit"
-                    className="px-4 py-2 rounded-full bg-primary text-primary-foreground shadow-apple-sm hover:opacity-90 transition-opacity duration-200 ease-apple"
+                    disabled={saving}
+                    className="px-4 py-2 rounded-full bg-primary text-primary-foreground shadow-apple-sm hover:opacity-90 transition-opacity duration-200 ease-apple disabled:opacity-50"
                   >
                     Save
                   </button>

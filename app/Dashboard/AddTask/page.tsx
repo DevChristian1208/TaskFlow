@@ -38,6 +38,7 @@ export default function AddTask() {
   const [recurring, setRecurring] = useState<Recurring>("none");
   const [contacts, setContacts] = useState<Contact[]>([]);
   const [dropAssigned, setDropAssigned] = useState(false);
+  const [saving, setSaving] = useState(false);
 
   const refAssigned = useRef<HTMLDivElement>(null);
 
@@ -97,40 +98,47 @@ export default function AddTask() {
   }
 
   async function save() {
-    if (!user?.uid || !title.trim()) return;
+    // `saving` blocks a second click (e.g. a double-click) from creating a duplicate.
+    if (!user?.uid || !title.trim() || saving) return;
+    setSaving(true);
 
-    const taskRef = await push(ref(db, tasksPath), {
-      title,
-      description,
-      assignedTo,
-      dueDate: date,
-      priority,
-      category,
-      subtasks,
-      recurring,
-      boardId: activeBoardId,
-      status: "todo",
-      order: Date.now(),
-      createdAt: Date.now(),
-    });
+    try {
+      const taskRef = await push(ref(db, tasksPath), {
+        title,
+        description,
+        assignedTo,
+        dueDate: date,
+        priority,
+        category,
+        subtasks,
+        recurring,
+        boardId: activeBoardId,
+        status: "todo",
+        order: Date.now(),
+        createdAt: Date.now(),
+      });
 
-    await push(ref(db, `${tasksPath}/${taskRef.key}/activity`), {
-      type: "system",
-      text: "Task erstellt",
-      author: user.displayName || "User",
-      createdAt: Date.now(),
-    });
+      await push(ref(db, `${tasksPath}/${taskRef.key}/activity`), {
+        type: "system",
+        text: "Task erstellt",
+        author: user.displayName || "User",
+        createdAt: Date.now(),
+      });
 
-    setTitle("");
-    setDescription("");
-    setAssignedTo([]);
-    setCategory("");
-    setSubtasks([]);
-    setPriority("urgent");
-    setDate("");
-    setRecurring("none");
+      setTitle("");
+      setDescription("");
+      setAssignedTo([]);
+      setCategory("");
+      setSubtasks([]);
+      setPriority("urgent");
+      setDate("");
+      setRecurring("none");
 
-    router.push("/Dashboard/Board");
+      router.push("/Dashboard/Board");
+    } catch (error) {
+      console.error("AddTask save error:", error);
+    }
+    setSaving(false);
   }
 
   return (
@@ -293,7 +301,7 @@ export default function AddTask() {
 
       <button
         onClick={save}
-        disabled={!title.trim()}
+        disabled={!title.trim() || saving}
         className="mt-12 bg-primary hover:opacity-90 text-primary-foreground rounded-full px-8 py-3.5 font-semibold shadow-apple-md transition-opacity duration-200 ease-apple disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:opacity-50"
       >
         Create Task

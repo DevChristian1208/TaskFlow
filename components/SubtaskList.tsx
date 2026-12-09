@@ -72,7 +72,12 @@ export default function SubtaskList({
             </span>
             <button
               type="button"
-              onClick={() => removeSubtask(s.id)}
+              onClick={(e) => {
+                // A double-click on "+" pushes the input row down, so its second
+                // click lands on this button of the new row; don't delete on it.
+                if (e.detail > 1) return;
+                removeSubtask(s.id);
+              }}
               className="text-muted-foreground hover:text-destructive transition-colors duration-150 ease-apple"
             >
               <X size={15} />

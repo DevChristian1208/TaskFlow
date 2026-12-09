@@ -140,6 +140,7 @@ export default function Board() {
   const [filterAssignee, setFilterAssignee] = useState("all");
 
   const [editingTask, setEditingTask] = useState<Task | null>(null);
+  const [savingEdit, setSavingEdit] = useState(false);
   const [editForm, setEditForm] = useState<EditForm>({
     title: "",
     description: "",
@@ -441,27 +442,34 @@ export default function Board() {
 
   async function saveEdit(e: React.FormEvent) {
     e.preventDefault();
-    if (!user?.uid || !editingTask) return;
+    // `savingEdit` keeps a double-click from saving and logging the edit twice.
+    if (!user?.uid || !editingTask || savingEdit) return;
+    setSavingEdit(true);
 
-    await update(ref(db, `${basePath}/${editingTask.id}`), {
-      title: editForm.title,
-      description: editForm.description,
-      assignedTo: editForm.assignedTo,
-      dueDate: editForm.dueDate,
-      priority: editForm.priority,
-      category: editForm.category,
-      subtasks: editForm.subtasks,
-      recurring: editForm.recurring,
-    });
+    try {
+      await update(ref(db, `${basePath}/${editingTask.id}`), {
+        title: editForm.title,
+        description: editForm.description,
+        assignedTo: editForm.assignedTo,
+        dueDate: editForm.dueDate,
+        priority: editForm.priority,
+        category: editForm.category,
+        subtasks: editForm.subtasks,
+        recurring: editForm.recurring,
+      });
 
-    await push(ref(db, `${basePath}/${editingTask.id}/activity`), {
-      type: "system",
-      text: "Task bearbeitet",
-      author: user.displayName,
-      createdAt: Date.now(),
-    });
+      await push(ref(db, `${basePath}/${editingTask.id}/activity`), {
+        type: "system",
+        text: "Task bearbeitet",
+        author: user.displayName,
+        createdAt: Date.now(),
+      });
 
-    closeEdit();
+      closeEdit();
+    } catch (error) {
+      console.error("Board saveEdit error:", error);
+    }
+    setSavingEdit(false);
   }
 
   async function addComment() {
@@ -1016,7 +1024,8 @@ export default function Board() {
 
               <button
                 type="submit"
-                className="px-5 py-2.5 rounded-full bg-primary text-primary-foreground font-medium shadow-apple-sm hover:opacity-90 transition-opacity duration-200 ease-apple"
+                disabled={savingEdit}
+                className="px-5 py-2.5 rounded-full bg-primary text-primary-foreground font-medium shadow-apple-sm hover:opacity-90 transition-opacity duration-200 ease-apple disabled:opacity-50"
               >
                 Save
               </button>

@@ -14,7 +14,8 @@ Zum Ausprobieren ist keine Registrierung nötig: Auf der Login-Seite **„Als Ga
 
 - **Kanban-Board** mit den Spalten To Do, In Progress und Done. Tasks lassen sich per Drag & Drop verschieben und sortieren.
 - **Mehrere Boards** für registrierte Nutzer: anlegen, umbenennen, löschen und wechseln
-- **Tasks** mit Beschreibung, Priorität, eigener Kategorie, Fälligkeitsdatum, Unteraufgaben, Wiederholung (täglich, wöchentlich, monatlich) und zugewiesenen Kontakten
+- **Tasks** mit Beschreibung, Priorität, Kategorie, Fälligkeitsdatum, Unteraufgaben, Wiederholung (täglich, wöchentlich, monatlich) und zugewiesenen Kontakten
+- **Eigene Kategorien** mit Farbe: anlegen, umbenennen und löschen (betroffene Tasks werden automatisch angepasst)
 - **Kommentare und Aktivitätsverlauf** für jeden Task
 - **Suche und Filter** nach Priorität, Kategorie und Kontakt
 - **Mehrfachauswahl** zum gemeinsamen Löschen sowie ein **Papierkorb** mit Wiederherstellen

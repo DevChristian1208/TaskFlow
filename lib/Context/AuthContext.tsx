@@ -24,6 +24,24 @@ const AuthContext = createContext<AuthContextType>({
   refreshUser: () => {},
 });
 
+// isGuest decides which database paths the app uses (guest* vs. regular), so
+// it always comes from the Firebase account itself.
+function toAppUser(firebaseUser: FirebaseUser): AppUser {
+  return firebaseUser.isAnonymous
+    ? {
+        uid: firebaseUser.uid,
+        displayName: "Gast",
+        isGuest: true,
+      }
+    : {
+        uid: firebaseUser.uid,
+        displayName: firebaseUser.displayName || "User",
+        email: firebaseUser.email || "",
+        photoURL: firebaseUser.photoURL,
+        isGuest: false,
+      };
+}
+
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<AppUser | null>(null);
   const [loading, setLoading] = useState(true);
@@ -32,39 +50,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const firebaseUser = auth.currentUser;
     if (!firebaseUser) return;
 
-    setUser({
-      uid: firebaseUser.uid,
-      displayName: firebaseUser.displayName || "User",
-      email: firebaseUser.email || "",
-      photoURL: firebaseUser.photoURL,
-      isGuest: false,
-    });
+    setUser(toAppUser(firebaseUser));
   }
 
   useEffect(() => {
     const unsub = onAuthStateChanged(
       auth,
       (firebaseUser: FirebaseUser | null) => {
-        if (firebaseUser) {
-          setUser(
-            firebaseUser.isAnonymous
-              ? {
-                  uid: firebaseUser.uid,
-                  displayName: "Gast",
-                  isGuest: true,
-                }
-              : {
-                  uid: firebaseUser.uid,
-                  displayName: firebaseUser.displayName || "User",
-                  email: firebaseUser.email || "",
-                  photoURL: firebaseUser.photoURL,
-                  isGuest: false,
-                }
-          );
-        } else {
-          setUser(null);
-        }
-
+        setUser(firebaseUser ? toAppUser(firebaseUser) : null);
         setLoading(false);
       }
     );

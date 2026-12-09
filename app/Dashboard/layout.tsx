@@ -10,7 +10,7 @@ import AccentColorEffect from "@/components/AccentColorEffect";
 import { useAuth } from "@/lib/Context/AuthContext";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import Image from "next/image";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { signOut } from "firebase/auth";
 import { auth } from "@/lib/firebase";
 import { useRouter } from "next/navigation";
@@ -24,12 +24,27 @@ export default function DashboardLayout({
   const { user, loading } = useAuth();
   const router = useRouter();
   const [dropDown, setDropDown] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!loading && !user) {
       router.replace("/Login");
     }
   }, [loading, user, router]);
+
+  useEffect(() => {
+    if (!dropDown) return;
+    // Close on any press outside the menu. A full-screen overlay inside the
+    // header doesn't work in Safari: the header's backdrop-filter makes it the
+    // containing block for fixed children, so the overlay only covered the header.
+    function handle(e: PointerEvent) {
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
+        setDropDown(false);
+      }
+    }
+    document.addEventListener("pointerdown", handle);
+    return () => document.removeEventListener("pointerdown", handle);
+  }, [dropDown]);
 
   async function handleLogout() {
     await signOut(auth);
@@ -51,7 +66,7 @@ export default function DashboardLayout({
             Dashboard
           </h1>
 
-          <div className="ml-auto relative flex items-center gap-2 sm:gap-3">
+          <div ref={menuRef} className="ml-auto relative flex items-center gap-2 sm:gap-3">
             <span className="font-medium text-foreground hidden sm:inline truncate max-w-[160px]">
               {user?.displayName}
             </span>
@@ -77,20 +92,14 @@ export default function DashboardLayout({
             </button>
 
             {dropDown && (
-              <>
-                <div
-                  className="fixed inset-0 z-10"
-                  onClick={() => setDropDown(false)}
-                />
-                <div className="absolute right-0 top-14 z-20 w-56 rounded-2xl border border-border glass-strong p-4 shadow-apple-xl animate-in fade-in slide-in-from-top-2 duration-200">
-                  <button
-                    onClick={handleLogout}
-                    className="w-full rounded-xl px-3 py-2 text-left text-base font-medium text-destructive hover:bg-destructive/10 transition-colors duration-200 ease-apple"
-                  >
-                    Log out
-                  </button>
-                </div>
-              </>
+              <div className="absolute right-0 top-14 z-20 w-56 rounded-2xl border border-border glass-strong p-4 shadow-apple-xl animate-in fade-in slide-in-from-top-2 duration-200">
+                <button
+                  onClick={handleLogout}
+                  className="w-full rounded-xl px-3 py-2 text-left text-base font-medium text-destructive hover:bg-destructive/10 transition-colors duration-200 ease-apple"
+                >
+                  Log out
+                </button>
+              </div>
             )}
           </div>
         </header>
